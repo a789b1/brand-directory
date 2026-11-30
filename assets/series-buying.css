@@ -1,0 +1,27 @@
+/* Set the image, dimensions and action on a shared baseline. */
+body.acq-catalog,body.acq-product,body.acq-contact,body.acq-home {--series-wash:#f2eee8;--series-line:#d9cfc3;--series-ink:#3e302b}
+.showcase-margin.acq-catalog,.showcase-margin.acq-product,.showcase-margin.acq-contact,.showcase-margin.acq-home{--series-wash:#eeefe8;--series-line:#ced1c4;--series-ink:#243b33}
+.showcase-trailbound.acq-catalog,.showcase-trailbound.acq-product,.showcase-trailbound.acq-contact,.showcase-trailbound.acq-home{--series-wash:#eff0e8;--series-line:#cfd5c4;--series-ink:#263623}
+.showcase-alloyworks.acq-catalog,.showcase-alloyworks.acq-product{--series-wash:#eaf0f0;--series-line:#c8d1d2;--series-ink:#233d46}
+.acq-catalog .catalogue-page .catalogue-heading:first-of-type h1,.acq-product .product-info h1{max-width:21ch;line-height:1.08;text-wrap:balance}
+.acq-catalog .product-grid,.acq-home .product-grid{align-items:stretch;column-gap:clamp(16px,2.3vw,36px)}
+.acq-catalog article.product-card,.acq-home article.product-card{padding:clamp(10px,1.3vw,19px);background:var(--series-wash);border-radius:12px;display:flex;flex-direction:column;height:100%;min-width:0;box-sizing:border-box}
+.acq-catalog .card-copy,.acq-home .card-copy{flex:1;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(12px,1.2vw,20px) 4px 3px}
+.acq-catalog .card-image,.acq-home .card-image{display:block;width:100%;border-radius:7px;overflow:hidden}
+.acq-catalog .card-price,.acq-home .card-price{margin-top:auto;padding-top:12px}
+.acq-catalog .card-foot,.acq-home .card-foot{width:100%;border-top:1px solid var(--series-line);margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.acq-catalog .card-link,.acq-home .card-link,.buyer-links a{display:inline-flex;align-items:center;min-height:44px}
+.acq-facts{font:inherit;color:var(--series-ink);font-size:15px;line-height:1.55;margin:0 0 5px}
+.acq-product .product-info{background:var(--series-wash);border-radius:12px;padding:clamp(20px,3.5vw,54px);min-width:0}
+.acq-product .product-actions .product-help{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.acq-product .product-actions .product-help a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.acq-contact .buyer-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:20px}
+.acq-contact .buyer-links .link{color:var(--series-ink);font-weight:600}
+.acq-catalog .catalogue-page .product-grid:has(>article:only-child){grid-template-columns:1fr}
+@media(min-width:760px){
+.acq-catalog .catalogue-page .product-grid>article:only-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(20px,4vw,62px)}
+.acq-catalog .catalogue-page .product-grid>article:only-child .card-copy{padding:20px clamp(18px,3vw,44px) 20px 0;max-width:54ch}
+.acq-catalog .catalogue-page .product-grid>article:only-child h2{font-size:clamp(28px,3vw,44px);line-height:1.12}
+.acq-catalog .catalogue-page .product-grid>article:only-child .card-foot{margin-top:18px}
+}
+@media(max-width:540px){.acq-catalog .product-grid{row-gap:22px}.acq-product .product-actions .btn{width:100%}.acq-product .product-info h1{font-size:clamp(28px,8.6vw,39px)}}

@@ -4,6 +4,15 @@ document.querySelectorAll("[data-product]").forEach((product) => {
     if (!option.matches("input[data-price][data-sku]")) return;
     product.querySelector("[data-product-price]").textContent = option.dataset.price;
     product.querySelector("[data-sku]").textContent = option.dataset.sku;
+    for (const link of product.querySelectorAll('a[href*="docs.google.com/forms/"]')) {
+      const url = new URL(link.href);
+      const field = 'entry.431311495';
+      const original = link.dataset.productLabel || url.searchParams.get(field);
+      if (!original) continue;
+      link.dataset.productLabel = original;
+      url.searchParams.set(field, original + ' · ' + option.dataset.sku);
+      link.href = url.href;
+    }
   });
 });
 

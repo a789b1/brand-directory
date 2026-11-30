@@ -86,3 +86,8 @@ https://a789b1.github.io/brand-directory/golf-cart-parts/parts/six-bolt-scorecar
 https://a789b1.github.io/brand-directory/golf-cart-parts/parts/rear-seat-armrest-pair/
 https://a789b1.github.io/brand-directory/golf-cart-parts/parts/magnetic-phone-mount/
 https://a789b1.github.io/brand-directory/golf-cart-parts/parts/two-seat-storage-cover/
+https://a789b1.github.io/brand-directory/golf-cart-parts/models/drive/
+https://a789b1.github.io/brand-directory/golf-cart-parts/models/drive2/
+https://a789b1.github.io/brand-directory/golf-cart-parts/models/precedent/
+https://a789b1.github.io/brand-directory/golf-cart-parts/models/rxv/
+https://a789b1.github.io/brand-directory/golf-cart-parts/models/txt/
