@@ -42,8 +42,16 @@ def picture(b,p,small=False):
     return f'<img alt="{e(p["alt"])}" width="{photo_width(s)}" height="{photo_width(s)}" src="{asset(b,s+("-small" if small else "")+".webp")}" srcset="{asset(b,s+"-small.webp")} 480w, {asset(b,s+".webp")} {photo_width(s)}w" sizes="{"(max-width: 560px) 96vw, (max-width: 900px) 48vw, 420px" if small else "(max-width: 800px) 100vw, 52vw"}" {"loading=lazy" if small else "fetchpriority=high"}>'
 def subtitle(p):
     return ' / '.join(dict.fromkeys(MODELS[k][0] for k,_,_ in p['fit']))
-def card(b,p):
-    return f'''<article class="part-card" data-card="{p['slug']}"><a href="{b}parts/{p['slug']}/" class="part-link"><div class="part-image">{picture(b,p,True)}</div><div class="card-sup"><span>{e(subtitle(p))}</span><span>{e(p['number'])}</span></div><div class="card-main"><h3>{e(p['name'])}</h3><strong>{money(p['price'])}</strong></div><p>{e(p['fit_check'] or p['category'])}</p></a></article>'''
+def card(b,p,model_key=None):
+    url = f"{b}parts/{p['slug']}/"
+    fit_text = p['fit_check'] or p['category']
+    if model_key:
+        url += '?' + urlencode({'model': model_key})
+    if model_key == 'rxv' and not p['by_mount']:
+        years = ' / '.join(f'{first}–{last}' if first != last else str(first)
+                           for key, first, last in p['fit'] if key == model_key)
+        fit_text = f'{years} · {fit_text}'
+    return f'''<article class="part-card" data-card="{p['slug']}"><a href="{url}" class="part-link"><div class="part-image">{picture(b,p,True)}</div><div class="card-sup"><span>{e(subtitle(p))}</span><span>{e(p['number'])}</span></div><div class="card-main"><h3>{e(p['name'])}</h3><strong>{money(p['price'])}</strong></div><p>{e(fit_text)}</p></a></article>'''
 def finder(b):
     makes=list(dict.fromkeys(v[0] for v in MODELS.values()))
     return f'''<div class="finder" id="finder"><div class="finder-top"><h2>Parts finder</h2><div class="switch" aria-label="Search method"><button type="button" data-mode="vehicle" aria-pressed="true">By vehicle</button><button type="button" data-mode="number" aria-pressed="false">By part number</button></div></div><form class="fields" data-vehicle action="{b}catalog/"><label>Make<select name="make"><option value="">All makes</option>{''.join('<option>'+e(m)+'</option>' for m in makes)}</select></label><label>Model<select name="model"><option value="">All models</option></select></label><label>Model year<select name="year"><option value="">All years</option></select></label><button class="btn green" type="submit">{icon('search',18)} Find parts</button></form><form class="fields number-fields" data-number action="{b}catalog/" hidden><label>Part number or product name<input type="search" name="q" placeholder="e.g. ACC-BSKT04" autocomplete="off" required></label><button class="btn green" type="submit">{icon('search',18)} Search parts</button></form></div>'''
@@ -64,7 +72,7 @@ def write(path,title,desc,body,*,active='',product=None,robots='index,follow'):
     if robots.startswith('index'):paths.append(canonical)
 
 MODEL_CHECKS = {
-    'rxv': 'Compare the original dash profile and front mounting points on your RXV. A windshield or glove box can depend on the dash shape even within the same model family.',
+    'rxv': 'Compare E-Z-GO RXV windshields, floor liners, bumpers and baskets by part number and model year. Check the dash shape, pedal layout or mounting points before ordering.',
     'txt': 'Check that the cart is a gas TXT. For a floor mat, locate the horn before picking the cutout pattern. Compare the attachment points for each accessory.',
     'precedent': 'Check the dash generation as well as the model year. The locking dash panel shown here uses the later dash layout. Compare the existing dash before choosing it.',
     'drive': 'Check the rear bag area and basket arrangement. A rear seat conversion changes the space available for a cooler, washer or sand bottle.',
@@ -86,16 +94,27 @@ def model_page(b, key):
     ]:
         matching = [part for part in products if bool(part['by_mount']) == check_mount]
         if matching:
-            items = ''.join(card(b, part).replace(f"/{part['slug']}/\"", f"/{part['slug']}/?model={key}\"", 1) for part in matching)
+            items = ''.join(card(b, part, model_key=key) for part in matching)
             sections.append(f'<section class="vehicle-group"><h2>{heading}</h2><p>{note}</p><div class="grid">{items}</div></section>')
     query = e(urlencode({'make':make,'model':key}))
     hero_part = next((part for part in products if not part['by_mount']), products[0])
+    year_guide = ''
+    if key == 'rxv':
+        year_guide = (
+            '<section class="vehicle-group" aria-labelledby="rxv-fitment">'
+            '<h2 id="rxv-fitment">Check RXV fit before ordering</h2>'
+            '<p>Check the model and serial label against your vehicle paperwork. '
+            'The 6018 windshield lists 2008–2023 and calls for a raised section on the driver’s side of the dash. '
+            'The W603 floor liner lists 2008–2022. Compare the pedal layout to the retailer’s photos. '
+            'For a 2024 or later RXV, confirm the exact model and part number with the retailer. '
+            '<a href="https://ezgo.txtsv.com/personal/owners/owners-manuals">E-Z-GO owner’s manuals</a></p></section>'
+        )
     return (f'<div class="wrap vehicle-page">{breadcrumbs(b,[("Parts catalog",b+"catalog/"),(name,None)])}'
             f'<section class="vehicle-intro"><div><h1>{e(name)} accessories</h1><p>{MODEL_CHECKS[key]}</p>'
             f'<p class="small">Catalog model years: {first}–{last}. Individual part ranges vary.</p>'
             f'<a class="btn green" href="{b}catalog/?{query}">Narrow by model year</a></div>'
             f'<div class="vehicle-photo">{picture(b,hero_part,True)}</div></section>'
-            + ''.join(sections) + model_nav(b,[k for k in MODELS if k!=key]) + '</div>')
+            + year_guide + ''.join(sections) + model_nav(b,[k for k in MODELS if k!=key]) + '</div>')
 
 def home(b):
     picks = ['front-cargo-basket', 'rxv-folding-windshield', 'drive-six-pack-cooler',
