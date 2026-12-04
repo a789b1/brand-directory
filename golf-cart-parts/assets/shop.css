@@ -36,4 +36,11 @@ footer{background:#18392d;color:#eef2e6;margin-top:0}.foot{padding:52px 0 38px;d
 .vehicle-intro>div:first-child{padding:clamp(20px,5vw,68px)}.vehicle-intro h1{font-size:clamp(36px,4.5vw,66px);line-height:1.03;letter-spacing:-.035em;margin:0 0 16px}
 .vehicle-intro p,.vehicle-group>p{max-width:55ch;line-height:1.6}.vehicle-photo img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .vehicle-group{margin:clamp(36px,5vw,72px) 0}.vehicle-group h2{font-size:clamp(25px,2.5vw,38px);margin-bottom:4px}.vehicle-group>p{margin:0 0 22px}
+.vehicle-group > .rxv-year-note {
+  margin: 24px 0 0;
+  max-width: none;
+  padding: 14px 16px;
+  border-left: 2px solid var(--line);
+  background: var(--soft);
+}
 @media(max-width:650px){.vehicle-intro{grid-template-columns:1fr}.vehicle-photo{display:none}.vehicle-page .grid{gap:22px 12px}.model-nav{gap:6px}.model-nav .chip{min-height:44px}}
